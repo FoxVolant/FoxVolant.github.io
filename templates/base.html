@@ -1,0 +1,101 @@
+{% from "_macros.html" import icon with context %}
+<!DOCTYPE html>
+<html lang="zh-CN" class="theme--light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{{ site.title }}{% endblock %}</title>
+  <meta name="description" content="{{ description|default(site.description) }}">
+  <meta name="author" content="{{ site.author }}">
+  <link rel="icon" href="{{ url(site.favicon) }}" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ url('/rss.xml') }}">
+  <link rel="stylesheet" href="{{ url('/style.css') }}">
+  <link rel="stylesheet" href="{{ url('/pygments.css') }}">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
+  <meta property="og:description" content="{{ description|default(site.description) }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  {%- if current_url %}
+  <meta property="og:url" content="{{ site.url.rstrip('/') }}{{ current_url }}">
+  <link rel="canonical" href="{{ site.url.rstrip('/') }}{{ current_url }}">
+  {%- endif %}
+  <meta property="og:image" content="{{ site.url.rstrip('/') }}{{ site.logo }}">
+  <meta name="twitter:card" content="summary">
+  <script>
+    (function () {
+      try {
+        var forced = new URLSearchParams(location.search).get('theme');
+        var stored = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (forced === 'dark' || (!forced && (stored === 'dark' || (!stored && prefersDark)))) {
+          document.documentElement.classList.add('theme--dark');
+          document.documentElement.classList.remove('theme--light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="page-{{ active }}">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <aside id="sidebar" class="animated fadeInDown">
+    <div class="logo-title">
+      <a class="brand" href="{{ url('/') }}" aria-label="{{ site.title }} 首页">
+        <img class="brand-logo" src="{{ url(site.logo) }}" alt="{{ site.title }}">
+      </a>
+      <h1 class="title"><a href="{{ url('/') }}">{{ site.title }}</a></h1>
+      {% if site.subtitle %}<div class="site-subtitle">{{ site.subtitle }}</div>{% endif %}
+      <p class="description">{{ site.tagline }}</p>
+    </div>
+
+    <nav class="social-links" aria-label="社交链接">
+      {% for link in site.social %}
+      <a class="social-link" href="{% if link.url.startswith('/') %}{{ url(link.url) }}{% else %}{{ link.url }}{% endif %}"
+         {% if not link.url.startswith('mailto:') and not link.url.startswith('/') %}target="_blank" rel="noopener noreferrer"{% endif %}
+         aria-label="{{ link.label }}" title="{{ link.label }}">
+        {{ icon(link.icon, 17) }}
+      </a>
+      {% endfor %}
+    </nav>
+
+    <div class="sidebar-footer">
+      {% if site.footer %}
+      <p class="credit">
+        {{ site.footer.text }}
+        {% if site.footer.link %}<span class="credit-sep">·</span><a href="{{ site.footer.link }}" target="_blank" rel="noopener noreferrer">{{ site.footer.link_text }}</a>{% endif %}
+      </p>
+      {% endif %}
+      <p class="copyright">© {{ today.year }} {{ site.author }}</p>
+    </div>
+  </aside>
+
+  <div id="main">
+    <header class="page-top animated fadeInDown">
+      <nav class="nav" aria-label="主导航">
+        <ul>
+          {% for item in nav %}
+          <li><a href="{{ url(item.url) }}"{% if item.current %} class="current" aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <div class="information">
+        {% block back %}{% endblock %}
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色 / 浅色">
+          <span class="icon-sun">{{ icon("sun", 17) }}</span>
+          <span class="icon-moon">{{ icon("moon", 17) }}</span>
+        </button>
+        <a class="avatar" href="{{ url('/about/') }}" aria-label="关于我">
+          <img src="{{ url(site.avatar) }}" alt="{{ site.author }}">
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content" class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="{{ url('/main.js') }}" defer></script>
+</body>
+</html>

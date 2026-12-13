@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_card with context %}
+
+{% block title %}标签：{{ tag.name }} · {{ site.title }}{% endblock %}
+
+{% block content %}
+<div class="list-intro list-intro--tag animated fadeInDown">
+  <span class="list-intro__label">标签</span>
+  <h1 class="tag-heading">{{ tag.name }}</h1>
+  <span class="list-intro__count">{{ tag.count }} 篇</span>
+</div>
+
+<div class="post-list">
+  {% for post in posts %}
+  {{ post_card(post) }}
+  {% endfor %}
+</div>
+
+<nav class="pagination" aria-label="标签导航">
+  <a class="pagination__link pre" href="{{ url('/tags/') }}">← 所有标签</a>
+</nav>
+{% endblock %}

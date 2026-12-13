@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="南窗">
+  <defs>
+    <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5f9fe4"/>
+      <stop offset="1" stop-color="#2f69b3"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#logo-bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.95">
+    <rect x="30" y="24" width="60" height="72" rx="7"/>
+    <path d="M30 56h60M60 24v72" opacity="0.75"/>
+  </g>
+  <circle cx="44" cy="40" r="7.6" fill="#ffd88a"/>
+  <path d="M23 101h74" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" opacity="0.62"/>
+</svg>

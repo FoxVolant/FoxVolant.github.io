@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}404 · {{ site.title }}{% endblock %}
+
+{% block content %}
+<section class="post post--single page-404 animated fadeInDown">
+  <p class="page-404__code">404</p>
+  <h1 class="post-title">这页纸不在桌上</h1>
+  <p class="page-404__text">你要找的文章可能被改过名字，或者从来没有存在过。</p>
+  <p class="page-404__actions">
+    <a class="btn" href="{{ url('/') }}">回到首页</a>
+    <a class="btn btn--ghost" href="{{ url('/archive/') }}">翻翻归档</a>
+  </p>
+</section>
+{% endblock %}

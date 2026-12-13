@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon with context %}
+
+{% block title %}{{ post.title }} · {{ site.title }}{% endblock %}
+{% block og_type %}article{% endblock %}
+
+{% block back %}
+<a class="back-btn" href="{{ url('/') }}" onclick="if (document.referrer && history.length > 1) { history.back(); return false; }"
+   aria-label="返回上一页" title="返回上一页">{{ icon("chevron-left", 18) }}</a>
+{% endblock %}
+
+{% block content %}
+<article class="post post--single animated fadeInDown">
+  <header class="post-header">
+    {% if post.cover %}
+    <img class="post-cover" src="{{ url(post.cover) }}" alt="" loading="lazy">
+    {% endif %}
+    <h1 class="post-title">{{ post.title }}</h1>
+    <div class="post-meta">
+      <span class="meta-item">{{ icon("calendar", 14) }}<time datetime="{{ post.date_iso }}">{{ post.date_cn }}</time></span>
+      <span class="meta-item">{{ icon("clock", 14) }}约 {{ post.read_minutes }} 分钟</span>
+      {% if post.tags %}
+      <span class="meta-item meta-item--tags">{{ icon("tag", 14) }}
+        {% for name, link in post.tag_links %}<a href="{{ url(link) }}">#{{ name }}</a>{% endfor %}
+      </span>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="post-content">
+    {{ post.content|safe }}
+  </div>
+
+  <footer class="post-footer">
+    <div class="post-footer__tags tags">
+      {% for name, link in post.tag_links %}
+      <a href="{{ url(link) }}">#{{ name }}</a>
+      {% endfor %}
+    </div>
+
+    {% if newer or older %}
+    <nav class="post-nav{% if not (newer and older) %} post-nav--single{% endif %}" aria-label="相邻文章">
+      {% if newer %}
+      <a class="post-nav__item" href="{{ url(newer.url) }}">
+        <span class="post-nav__label">← 上一篇</span>
+        <span class="post-nav__title">{{ newer.title }}</span>
+      </a>
+      {% endif %}
+      {% if older %}
+      <a class="post-nav__item post-nav__item--next" href="{{ url(older.url) }}">
+        <span class="post-nav__label">下一篇 →</span>
+        <span class="post-nav__title">{{ older.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    {% if site.comments_note %}
+    <section id="comments" class="comments">
+      <div class="comments__head">{{ icon("comment", 17) }}<span>留言</span></div>
+      <p class="comments__note">{{ site.comments_note }}</p>
+      {% if site.email %}
+      <a class="btn" href="mailto:{{ site.email }}">{{ icon("mail", 15) }} 写信给 {{ site.author }}</a>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <p class="post-end">
+      <a href="{{ url('/') }}">← 回到首页</a>
+      <span class="post-end__mark">※</span>
+    </p>
+  </footer>
+</article>
+{% endblock %}

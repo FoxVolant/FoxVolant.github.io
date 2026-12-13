@@ -1,0 +1,64 @@
+# 站点配置 —— 改这里就够了
+# Site configuration. Everything user-facing lives in this file.
+
+title: 歌到南风
+subtitle: NANFENG
+tagline: 许下愿望是故事的起点。
+description: 平常的日子写下平常的问题。
+
+author: 野人下江煮白石
+email: hi@example.com
+# 部署后的地址，用于 RSS / sitemap / 分享卡片
+url: https://example.com
+
+# 侧栏 Logo（建议 127px 宽的 SVG 或 PNG），以及顶部右侧的小头像
+logo: /images/logo.svg
+avatar: /images/avatar.svg
+favicon: /images/favicon.svg
+
+# 侧栏底部小字
+footer:
+  text: 用 Python 手工搓出来的
+  link_text: 源码
+  link: https://github.com/
+
+# 顶部导航，顺序即显示顺序
+nav:
+  - title: 首页
+    url: /
+  - title: 关于
+    url: /about/
+  - title: 标签
+    url: /tags/
+  - title: 归档
+    url: /archive/
+  - title: 友链
+    url: /links/
+
+# 社交图标，可选 icon: github / mail / rss / x / mastodon / bilibili
+social:
+  - icon: github
+    label: GitHub
+    url: https://github.com/
+  - icon: mail
+    label: 写邮件
+    url: mailto:hi@example.com
+  - icon: rss
+    label: RSS 订阅
+    url: /rss.xml
+
+# 首页每页文章数
+page_size: 6
+
+# 标签名 → 网址里的英文 slug（不写也能跑，会自动退回拼音化前的原样）
+tag_slugs:
+  编程: programming
+  随笔: essay
+  读书: reading
+  生活: life
+  前端: frontend
+  工具: tools
+  设计: design
+
+# 文章页底部留言区提示（false 则整块不显示）
+comments_note: 评论区还没搭好，有想说的话，欢迎写信给我。

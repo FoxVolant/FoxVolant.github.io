@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}标签 · {{ site.title }}{% endblock %}
+
+{% block content %}
+<section class="post post--single animated fadeInDown">
+  <header class="post-header">
+    <h1 class="post-title">标签</h1>
+    <p class="page-summary">{{ tags|length }} 个标签，{{ post_count }} 篇文章。挑一个看看。</p>
+  </header>
+
+  <div class="post-content">
+    <ul class="list-with-title tag-list">
+      {% for tag in tags %}
+      <li class="tag-list-item">
+        <a href="{{ url(tag.url) }}" class="tag-name">{{ tag.name }}</a>
+        <span class="tag-count" title="{{ tag.count }} 篇">{{ tag.count }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <footer class="post-footer">
+    <p class="post-end"><a href="{{ url('/') }}">← 回到首页</a><span class="post-end__mark">※</span></p>
+  </footer>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+# 生成产物
+public/
+
+# 本地预览与 QA 临时文件
+.preview/
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

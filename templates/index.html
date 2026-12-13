@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_card with context %}
+
+{% block title %}{% if title %}{{ title }} · {% endif %}{{ site.title }}{% endblock %}
+{% block og_title %}{{ site.title }} · {{ site.tagline }}{% endblock %}
+
+{% block content %}
+{% if page > 1 %}
+<div class="list-intro animated fadeInDown">
+  <span class="list-intro__label">第 {{ page }} 页</span>
+  <span class="list-intro__line"></span>
+</div>
+{% endif %}
+
+<div class="post-list">
+  {% for post in posts %}
+  {{ post_card(post) }}
+  {% else %}
+  <p class="empty-state">这里还空着。等第一篇文章落下来。</p>
+  {% endfor %}
+</div>
+
+{% if total_pages > 1 %}
+<nav class="pagination" aria-label="分页">
+  {% if prev_url %}
+  <a class="pagination__link pre" href="{{ url(prev_url) }}">← 上一页</a>
+  {% else %}
+  <span class="pagination__link pre is-disabled">← 上一页</span>
+  {% endif %}
+  <span class="pagination__status">{{ page }} / {{ total_pages }}</span>
+  {% if next_url %}
+  <a class="pagination__link next" href="{{ url(next_url) }}">下一页 →</a>
+  {% else %}
+  <span class="pagination__link next is-disabled">下一页 →</span>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

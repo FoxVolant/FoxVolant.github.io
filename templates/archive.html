@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}归档 · {{ site.title }}{% endblock %}
+
+{% block content %}
+<section class="post post--single animated fadeInDown">
+  <header class="post-header">
+    <h1 class="post-title">归档</h1>
+    <p class="page-summary">{{ post_count }} 篇文章，按时间排好。</p>
+  </header>
+
+  <div class="post-content archive">
+    {% for group in years %}
+    <section class="archive-year">
+      <h2 class="listing-title">{{ group.year }}<span class="archive-year__count">{{ group.posts|length }}</span></h2>
+      <ul class="listing">
+        {% for post in group.posts %}
+        <li class="listing-post">
+          <a href="{{ url(post.url) }}">{{ post.title }}</a>
+          <time class="post-time" datetime="{{ post.date_iso }}">{{ post.date.strftime("%m-%d") }}</time>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+
+  <footer class="post-footer">
+    <p class="post-end"><a href="{{ url('/') }}">← 回到首页</a><span class="post-end__mark">※</span></p>
+  </footer>
+</section>
+{% endblock %}

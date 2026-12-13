@@ -9,7 +9,7 @@ description: 平常的日子写下平常的问题。
 author: 野人下江煮白石
 email: hi@example.com
 # 部署后的地址，用于 RSS / sitemap / 分享卡片
-url: https://example.com
+url: https://foxvolant.github.io
 
 # 侧栏 Logo（建议 127px 宽的 SVG 或 PNG），以及顶部右侧的小头像
 logo: /images/logo.svg

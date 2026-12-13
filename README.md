@@ -68,6 +68,8 @@ summary: 首页卡片里显示的一两句话。
 
 ## 部署到 GitHub Pages
 
+不想买域名也完全可以：GitHub 免费送 `<用户名>.github.io`，不需要任何 DNS 配置或域名验证。仓库名取 `<用户名>.github.io` 就得到根地址 `https://<用户名>.github.io/`；仓库取其他名字，则是子路径 `https://<用户名>.github.io/<仓库名>/`（需要配 `base_path`）。自定义域名（如 `gedaonanfeng.com`）是可选项，只有用它才需要买域名并做 TXT 验证。
+
 第一次上线：
 
 ```powershell
@@ -108,10 +110,18 @@ GitHub Pages 有几分钟 CDN 缓存，刷新没变化时用 `Ctrl+F5` 强刷。
 
 ### 绑定自己的域名
 
-1. 在 `static/` 下新建名为 `CNAME` 的文件，内容只写域名，例如 `blog.example.com`（构建时会自动复制到 `public/CNAME`）；
-2. 到域名服务商处加一条 CNAME 记录，指向 `<username>.github.io`（根域名按 GitHub 文档配置 A 记录）；
-3. 仓库 **Settings → Pages → Custom domain** 填域名并保存，等证书签发后勾选 **Enforce HTTPS**；
-4. 把 `site.yaml` 的 `url` 改成 `https://blog.example.com`，`base_path` 留空，重新构建、推送。
+先做域名验证（建议）：个人 **Settings → Pages → Add a domain**，按提示添加 TXT 记录，等解析生效后点 **Verify**。验证记录不要删，GitHub 会定期复查；验证是账号级的，一个域名验一次即可。
+
+然后：
+
+1. 仓库 **Settings → Pages → Custom domain** 填域名并 **Save**（先填 GitHub，再改 DNS，避免被别人抢绑）；
+2. 到 DNS 服务商配置记录：
+   - 根域名 `@`：`A` 记录指向 `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`；需要 IPv6 再加 `AAAA`：`2606:50c0:8000::153`、`2606:50c0:8001::153`、`2606:50c0:8002::153`、`2606:50c0:8003::153`；
+   - `www` 子域：`CNAME` 指向 `<用户名>.github.io`；
+3. 等解析生效（几分钟到 24 小时），GitHub 自动签发证书，之后再勾选 **Enforce HTTPS**；
+4. 把 `site.yaml` 的 `url` 改成 `https://你的域名`，`base_path` 留空，重新构建、推送。
+
+用 GitHub Actions 部署时不需要 `CNAME` 文件，域名以仓库 Pages 设置为准；只有“从分支发布”的方式才会用到 `CNAME`。
 
 ### 部署常见问题
 
